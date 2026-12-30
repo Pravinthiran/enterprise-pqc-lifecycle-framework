@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agilityctl"
+version = "2.0.0"
+description = "Automated, policy-driven Post-Quantum Cryptography (PQC) discovery, migration, and lifecycle management CLI."
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [
+    { name = "Pravinthiran", email = "manivelpravin@gmail.com" }
+]
+keywords = ["pqc", "post-quantum-cryptography", "cbom", "cyclonedx", "nist", "crypto-agility", "security"]
+dependencies = [
+    "PyYAML>=6.0",
+    "pandas>=2.0",
+    "cryptography>=41.0",
+    "pyOpenSSL>=23.0",
+    "psutil>=5.9",
+    "streamlit>=1.30",
+    "liboqs-python>=0.10",
+]
+
+[project.scripts]
+agilityctl = "agilityctl:main"
+
+[tool.setuptools]
+py-modules = ["agilityctl"]
+
+[tool.setuptools.packages.find]
+include = ["agent*", "control_plane*"]

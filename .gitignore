@@ -1,4 +1,39 @@
-﻿venv/
+﻿# Node / Mermaid (local diagrams only)
+node_modules/
+package.json
+package-lock.json
+
+# Python virtual environments & caches
+venv/
+.venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Compiled / local C library repos (built per-OS on target server)
+liboqs/
+*.dll
+*.so
+*.dylib
+
+# Runtime logs & generated lifecycle outputs
 *.jsonl
+cbom.json
+minted_keys.json
+active_keyring.json
+rotated_keyring.json
+crl_revoked.json
+destruction_receipts.json
+active_telemetry.json
+
+# Local keys / secrets
+*.key
+*.pem
+
+# IDE & OS clutter
+.vscode/
+.DS_Store
+Thumbs.db

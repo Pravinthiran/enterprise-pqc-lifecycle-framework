@@ -1,0 +1,44 @@
+framework:
+  name: "Enterprise Cryptographic Lifecycle & PQC Framework"
+  version: "2.0.0"
+  standards:
+    - "NIST SP 800-57"
+    - "NIST SP 800-130"
+    - "NIST SP 800-88"
+    - "CycloneDX 1.6+"
+    - "FIPS 203 / 204 / 205"
+
+cbom:
+  path: "cbom.json"
+  audit_log_path: "lifecycle_audit.jsonl"
+  rescan_interval_hours: 24
+  drift_target_percent: 5.0
+
+risk_policy:
+  # Mosca's Theorem: D (data shelf life) + T (migration time) >= Q (quantum horizon)
+  default_migration_time_years: 3.0
+  quantum_horizon_years: 2.0
+  mps_tiers:
+    tier_1_immediate: 80.0
+    tier_2_high: 65.0
+    tier_3_planned: 45.0
+
+routing_policy:
+  # Track A (Key Establishment / Confidentiality)
+  track_a_default: "X25519+ML-KEM-768"
+  track_a_fallback: "X25519"
+  # Track B (Digital Signatures / Authentication)
+  track_b_default: "ML-DSA-65"
+  track_b_fallback: "ECDSA-P256"
+
+guardrails:
+  # Gate 2: Middlebox / MTU payload cap (bytes)
+  perimeter_max_payload_bytes: 1150
+  internal_max_payload_bytes: 4096
+  mtls_max_payload_bytes: 8192
+  # Gate 3: Latency ceiling (ms)
+  max_handshake_latency_ms: 5.0
+  # Cryptoperiods (days)
+  tls_cert_max_days: 90
+  data_key_max_days: 365
+  dual_version_overlap_days: 7

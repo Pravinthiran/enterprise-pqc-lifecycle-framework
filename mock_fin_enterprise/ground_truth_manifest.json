@@ -1,0 +1,70 @@
+{
+  "repository": "mock_fin_enterprise",
+  "expected_findings": [
+    {
+      "id": "TP-01",
+      "file": "services/payment_gateway.py",
+      "line": 6,
+      "primitive": "SHA-1",
+      "asset_type": "algorithm",
+      "quantum_vulnerable": true,
+      "nist_status": "deprecated"
+    },
+    {
+      "id": "TP-02",
+      "file": "services/payment_gateway.py",
+      "line": 10,
+      "primitive": "RSA-2048",
+      "asset_type": "algorithm",
+      "quantum_vulnerable": true,
+      "nist_status": "quantum-vulnerable"
+    },
+    {
+      "id": "TP-03",
+      "file": "services/treasury_signer.py",
+      "line": 5,
+      "primitive": "ECDSA-P256",
+      "asset_type": "algorithm",
+      "quantum_vulnerable": true,
+      "nist_status": "quantum-vulnerable"
+    },
+    {
+      "id": "TP-04",
+      "file": "certs/legacy_swift_gateway.pem",
+      "line": 1,
+      "primitive": "RSA-2048",
+      "asset_type": "certificate",
+      "quantum_vulnerable": true,
+      "nist_status": "quantum-vulnerable"
+    },
+    {
+      "id": "TP-05",
+      "file": "certs/internal_ecc_auth.pem",
+      "line": 1,
+      "primitive": "ECDSA-P256",
+      "asset_type": "certificate",
+      "quantum_vulnerable": true,
+      "nist_status": "quantum-vulnerable"
+    }
+  ],
+  "expected_decoys_ignored": [
+    {
+      "id": "DECOY-01",
+      "file": "services/vault_encryption.py",
+      "lines": [
+        5,
+        6
+      ],
+      "reason": "Commented-out RSA import and keygen call"
+    },
+    {
+      "id": "DECOY-02",
+      "file": "services/vault_encryption.py",
+      "lines": [
+        10,
+        11
+      ],
+      "reason": "AES-256-GCM is quantum-safe; variable name contains 'rsa' substring"
+    }
+  ]
+}

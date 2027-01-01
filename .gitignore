@@ -37,3 +37,6 @@ active_telemetry.json
 .vscode/
 .DS_Store
 Thumbs.db
+infra/.terraform/
+infra/*.tfstate*
+infra/.terraform.lock.hcl

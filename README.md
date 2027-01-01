@@ -1,29 +1,41 @@
-# agilityctl
+# Enterprise PQC Lifecycle & Crypto-Agility Framework (`agilityctl`)
 
-**Automated, policy-driven Post-Quantum Cryptography (PQC) discovery, migration, and lifecycle management CLI.**
+[![agilityctl CI & PQC Gate](https://github.com/Pravinthiran/enterprise-pqc-lifecycle-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/Pravinthiran/enterprise-pqc-lifecycle-framework/actions/workflows/ci.yml)
+![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)
+![Python](https://img.shields.io/badge/python-3.11-blue.svg)
+![Standards](https://img.shields.io/badge/NIST-FIPS%20203%20%7C%20204%20%7C%20205-green.svg)
 
-`agilityctl` bridges the PQC migration lifecycle (**Discovery & CycloneDX 1.6+ CBOM**) and the cryptographic key management lifecycle (**Provision → Distribute → Operate → Rotate → Zeroize & Destroy**) into one open-source, auditable command-line tool.
+An end-to-end, policy-driven **Post-Quantum Cryptography (PQC) lifecycle management and crypto-agility framework** addressing *Harvest-Now, Decrypt-Later (HNDL)* risk across enterprise and financial infrastructures.
 
----
-
-## Standards Alignment
-- **NIST FIPS 203** (`ML-KEM-768`), **FIPS 204** (`ML-DSA-65`), **FIPS 205** (`SLH-DSA`)
-- **NIST SP 800-57** (`DISCOVERED → PRE_ACTIVATION → ACTIVE → DEACTIVATED → DESTROYED`)
-- **NIST SP 800-130** (Key Metadata Binding) & **NIST SP 800-88** (Cryptographic Erasure / Zeroization)
-- **CycloneDX 1.6+** CBOM Schema
+Instead of treating discovery, risk scoring, and cryptographic migration as disconnected tools, `agilityctl` unifies all **6 NIST SP 800-57 lifecycle stages**—from AST/X.509 discovery and CycloneDX 1.6 CBOM generation through Mosca risk scoring, live `liboqs` key minting, envelope-wrapped distribution, dual-version rotation, atomic rollback, and NIST SP 800-88 cryptographic zeroization.
 
 ---
 
-## Installation
+## Architecture
 
-```bash
-git clone [https://github.com/](https://github.com/)Pravinthiran/enterprise-pqc-lifecycle-framework.git
-cd enterprise-pqc-lifecycle-framework
-python -m venv venv
-
-# Windows PowerShell:
-.\venv\Scripts\Activate.ps1
-# Linux / macOS:
-# source venv/bin/activate
-
-pip install -e .
+```text
+[Source Code & X.509 Certs]
+            │
+            ▼
+┌──────────────────────────────────────────────────────────┐
+│ 1. Discovery & Inventory (agent/discovery_daemon.py)     │
+│    • Python AST static scanner + X.509/pyOpenSSL scanner │
+│    • Output: CycloneDX 1.6 cbom.json [DISCOVERED]        │
+└──────────────────────────┬───────────────────────────────┘
+                           ▼
+┌──────────────────────────────────────────────────────────┐
+│ 2. Risk & Policy Engine (control_plane/ & policy.yaml)   │
+│    • Mosca's Theorem (D + T ≥ Q) & weighted MPS (0–100)  │
+│    • Tiering: Tier 1 Immediate → Tier 4 Long Tail        │
+└──────────────────────────┬───────────────────────────────┘
+                           ▼
+┌──────────────────────────────────────────────────────────┐
+│ 3. Crypto-Agility & Lifecycle Orchestrator (agilityctl)  │
+│    • Provision (FIPS 203/204/205 via native liboqs)      │
+│    • Distribute (ephemeral KEK envelope wrap)            │
+│    • Operate (Gate 2 MTU & Gate 3 latency guardrails)    │
+│    • Rotate (dual-version v1/v2 + atomic rollback)       │
+│    • Destroy (CRL revocation + NIST SP 800-88 zeroize)   │
+└──────────────────────────┬───────────────────────────────┘
+                           ▼
+  [Hash-Chained Audit Ledger]  +  [Floci S3 / AWS KMS (Terraform)]

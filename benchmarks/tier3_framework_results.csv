@@ -1,0 +1,7 @@
+metric,value,unit
+"CBOM Generation & JSON Serialization (1,000 assets)",2.36,ms
+"Serialized CBOM Size (1,000 assets)",182.4,KB
+"Mosca MPS Risk Scoring (1,000 assets)",1.15,ms
+Tier 1 Immediate Assets Identified,421,assets
+Lifecycle Swap & Rollback Simulation,0.25,ms
+Assets Safely Handled (Migrated + Rolled Back),100.0,%

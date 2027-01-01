@@ -60,7 +60,7 @@ jobs:
 
       - name: Build and run agilityctl container smoke test
         run: |
-          docker compose run --rm agilityctl
+          docker compose run --rm --no-deps agilityctl
 
       - name: Sync security artifacts to Floci S3
         run: |
